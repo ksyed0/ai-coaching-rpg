@@ -900,6 +900,23 @@ Run the room test; then decide whether to resume US-0092 (A3b) or leave it defer
 1. After merge: watch the next docs-only PR into `develop`. It should show Lint, Orchestrator Validation, Dependency Audit, Analyze JavaScript and the workspace jobs as skipped, and be mergeable.
 2. Rollback is one revert of this change; no branch-protection change is involved.
 
+## Session 55 — 2026-12-07 (CI gating merged; two follow-ups found)
+
+### What Was Done
+
+- **PR #156 merged (b5ddc1f0): CI skips the code-only jobs on a docs-only PR** (Session 54's work). Its own CI ran the full pipeline, as designed, because it touches `.github`.
+- **Gap found after merge:** 10 of the last 15 docs-ish PRs also committed the regenerated `docs/plan-status.json` and `docs/plan-status.html`, which the classifier counted as code, so most plan PRs would still have run everything. Fixed in a follow-up PR (`chore/ci-docs-classifier-generated`): those two generated files now count as docs; any other `docs/*.json` or `docs/*.html` stays code. The same PR corrects the stale comment in `tools/npm-audit-gate.js` (the pnpm ignore is in `package.json`, not `pnpm-workspace.yaml`).
+- **New audit failure, not caused by this work:** `cross-spawn` advisories GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (high), all Windows-only, now fail `node tools/npm-audit-gate.js` and `pnpm audit` (exit 1). Patched releases exist (7.1.0 and 7.1.1; 7.1.2 is latest), so this needs a lockfile bump, not an ignore. Until it lands, Dependency Audit and Workspace Audit fail on every code PR; a docs-only PR skips them.
+
+### Verification
+
+This is a notes-only PR and it is the first real docs-only PR since #156 merged, so its checks show the gating working: the code-only jobs should report skipped and the PR should be mergeable.
+
+### Open owner items
+
+1. Decide how to clear the `cross-spawn` advisories (a deps branch, as for picomatch in PR #152).
+2. Merge the classifier follow-up once the audits are green again.
+3. Still open: the in-room voice test and its seven cases (all Not Run), and the US-0083, US-0038, Sonnet probe and AC-0191 decisions.
 ## Session 56 — 2026-12-07 (deps: cross-spawn and ws upgraded, audits green again)
 
 ### What Was Done

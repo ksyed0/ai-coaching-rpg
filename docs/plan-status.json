@@ -10818,9 +10818,9 @@
       "bugIds": []
     }
   ],
-  "generatedAt": "2026-12-07T23:19:35.814Z",
-  "commitSha": "b5ddc1f0",
-  "buildNumber": "577",
+  "generatedAt": "2026-12-07T23:58:09.818Z",
+  "commitSha": "8a855a15",
+  "buildNumber": "578",
   "branch": "chore/deps-cross-spawn",
   "sessionTimeline": [
     {
@@ -11068,46 +11068,57 @@
   "trends": {
     "dates": [
       "2026-10-03T02:24:51.406Z",
-      "2026-12-07T23:19:36.024Z"
+      "2026-12-07T23:19:36.024Z",
+      "2026-12-07T23:58:09.891Z"
     ],
     "doneCounts": [
       0,
+      6,
       6
     ],
     "totalStories": [
       13,
+      88,
       88
     ],
     "aiCosts": [
       54.2322,
+      799.4862,
       799.4862
     ],
     "coverage": [
+      null,
       null,
       null
     ],
     "velocity": [
       0,
+      29,
       29
     ],
     "openBugs": [
       0,
+      1,
       1
     ],
     "atRisk": [
+      0,
       0,
       0
     ],
     "inputTokens": [
       3089930,
+      33019880,
       33019880
     ],
     "outputTokens": [
       559978,
+      5997518,
       5997518
     ],
     "avgRisk": [
       1.0999999999999999,
+      1.1512195121951214,
       1.1512195121951214
     ],
     "velocityByWeek": {
