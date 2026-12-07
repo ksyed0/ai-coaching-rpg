@@ -14,6 +14,11 @@ describe('classify', () => {
     expect(r).toEqual({ docsOnly: true, docTests: false });
   });
 
+  it('counts the generated plan dashboards as docs, so a plan PR that commits them stays docs only', () => {
+    const r = classify(['docs/RELEASE_PLAN.md', 'progress.md', 'MEMORY.md', 'docs/plan-status.html', 'docs/plan-status.json']);
+    expect(r).toEqual({ docsOnly: true, docTests: true });
+  });
+
   it('is not docs only when any one file is code, even among many docs', () => {
     expect(classify(['docs/a.md', 'tools/x.js', 'docs/b.md']).docsOnly).toBe(false);
     expect(classify(['docs/a.md', 'services/runtime/src/a.ts']).docsOnly).toBe(false);
@@ -25,9 +30,10 @@ describe('classify', () => {
   });
 
   it.each([
-    'docs/plan-status.json',
     'docs/sdlc-status.json',
-    'docs/plan-status.html',
+    'docs/github-sync-state.json',
+    'docs/dashboard.html',
+    'docs/plan-status.json.bak',
     'docs/demo/demo-up.sh',
     'docs/pitch/deck.pptx',
     'consent/v3.md',
