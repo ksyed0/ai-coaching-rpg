@@ -899,3 +899,20 @@ Run the room test; then decide whether to resume US-0092 (A3b) or leave it defer
 
 1. After merge: watch the next docs-only PR into `develop`. It should show Lint, Orchestrator Validation, Dependency Audit, Analyze JavaScript and the workspace jobs as skipped, and be mergeable.
 2. Rollback is one revert of this change; no branch-protection change is involved.
+
+## Session 56 — 2026-12-07 (deps: cross-spawn and ws upgraded, audits green again)
+
+### What Was Done
+
+- **Dependency Audit and Workspace Audit were failing on `develop` itself** (and so on every code PR) after new advisories: `cross-spawn` GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (high), and `ws` GHSA-37g9-w4hg-h9qr (high; pnpm workspace only, so the npm gate never showed it).
+- **Fixed by upgrading, not ignoring.** `cross-spawn` 7.0.6 to 7.1.2 in `package-lock.json` and `pnpm-lock.yaml` (an in-range update; no override needed). `ws` 8.22.0 to 8.23.1: the exact pins in `apps/web` and `services/control` were raised (the exact-pin convention is kept; `services/runtime` keeps `^8.18.0` and resolves to 8.23.1). The picomatch ignore is untouched.
+
+### Verification
+
+`node tools/npm-audit-gate.js` and `pnpm audit --audit-level=high` exit 0 (9 moderate remain, below the gate); `pnpm install --frozen-lockfile`, `npm ci --dry-run`, eslint, the plan tests (62 suites, 1269 tests), `pnpm typecheck` and `pnpm test:coverage` pass. One `services/control` moderation test failed once under the full parallel run and passed in isolation twice and in a full rerun of the package (a timing flake under load, unrelated to these packages). Web E2E, the demo and the Docker build were left to CI.
+
+### Open owner items
+
+1. Merge this PR first, then #158 (classifier fix) can take a `develop` merge and go green.
+2. Still open: the picomatch ignore (until a patched release), the in-room voice test, and the US-0083, US-0038, Sonnet probe and AC-0191 decisions.
+

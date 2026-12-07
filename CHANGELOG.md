@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Security
+- `cross-spawn` is upgraded from 7.0.6 to 7.1.2 in both lockfiles, clearing GHSA-ghv9-86vm-4v8m (critical) and GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (high), all Windows-only command or argument injection. `ws` is upgraded from 8.22.0 to 8.23.1 (exact pins in `apps/web` and `services/control`), clearing GHSA-37g9-w4hg-h9qr (high, memory exhaustion through automatic pong replies). Both audits pass again; nothing was ignored. The nine moderate advisories stay open.
 - CI audits no longer fail on picomatch <=4.0.7 ReDoS (GHSA-fc5q-39xc-vjpf, high): no patched release exists. It is ignored for `pnpm audit` (`pnpm.auditConfig.ignoreGhsas` in `package.json`) and for `npm audit` through `tools/npm-audit-gate.js`, which reads `.audit-ignore`. Remove both entries once picomatch publishes a fix. The moderate `glob` and `minimatch` advisories stay open (the fixes need major jest-tree bumps).
 
 ### Added

@@ -10818,10 +10818,10 @@
       "bugIds": []
     }
   ],
-  "generatedAt": "2026-11-25T16:54:46.324Z",
-  "commitSha": "a8dc8621",
-  "buildNumber": "576",
-  "branch": "chore/ci-docs-only-gating",
+  "generatedAt": "2026-12-07T23:19:35.814Z",
+  "commitSha": "b5ddc1f0",
+  "buildNumber": "577",
+  "branch": "chore/deps-cross-spawn",
   "sessionTimeline": [
     {
       "date": "2026-10-01",
@@ -11058,17 +11058,17 @@
     "hasBudget": true
   },
   "completion": {
-    "likelyDate": "Jun 11",
-    "rangeStart": "Feb 19",
-    "rangeEnd": "Oct 2",
-    "velocityWeeks": 8,
-    "storiesPerWeek": 0.8,
-    "pointsPerWeek": 3.8
+    "likelyDate": "Oct 30",
+    "rangeStart": "Jun 14",
+    "rangeEnd": "Mar 18",
+    "velocityWeeks": 9,
+    "storiesPerWeek": 0.6,
+    "pointsPerWeek": 3.1
   },
   "trends": {
     "dates": [
       "2026-10-03T02:24:51.406Z",
-      "2026-11-25T16:54:46.410Z"
+      "2026-12-07T23:19:36.024Z"
     ],
     "doneCounts": [
       0,
@@ -11113,7 +11113,7 @@
     "velocityByWeek": {
       "labels": [
         "2026-W40",
-        "2026-W48"
+        "2026-W50"
       ],
       "points": [
         0,
