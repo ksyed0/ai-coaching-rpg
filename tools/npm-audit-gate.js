@@ -3,7 +3,7 @@
 // .audit-ignore (one GHSA id per line, '#' comments). npm has no native ignore.
 // 2026-11-17: only GHSA-fc5q-39xc-vjpf (picomatch ReDoS, no patched release) is listed;
 // remove it, and this gate, when a patched picomatch ships.
-// The same advisories are ignored for pnpm via auditConfig in pnpm-workspace.yaml.
+// The same advisories are ignored for pnpm via pnpm.auditConfig.ignoreGhsas in package.json.
 'use strict';
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');

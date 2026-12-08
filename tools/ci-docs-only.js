@@ -11,9 +11,12 @@
 // See the `changes` job in .github/workflows/ci.yml and the "CI Pipeline" section of AGENTS.md.
 
 // Documentation: Markdown or PNG under docs/, or a Markdown file at the repository root.
-// Deliberately not docs: docs/*.json (tool inputs), docs/*.html (generated), docs/**/*.sh, *.pptx, and any
+// Also docs: the two generated plan dashboards, docs/plan-status.json and docs/plan-status.html. `npm run plan:generate` rewrites
+// them whenever a plan document changes, and most plan PRs commit them (10 of the last 15 docs-ish PRs did). Only the always-run
+// Test and Build jobs read them, so a PR that changes just those and Markdown is still a docs PR.
+// Deliberately not docs: any other docs/*.json (tool inputs such as sdlc-status.json) or docs/*.html, docs/**/*.sh, *.pptx, and any
 // Markdown below the root outside docs/ (consent/*.md is copied into the runtime image; fixtures are test inputs).
-const DOC_PATTERNS = [/^docs\/.+\.(md|png)$/, /^[^/]+\.md$/];
+const DOC_PATTERNS = [/^docs\/.+\.(md|png)$/, /^docs\/plan-status\.(json|html)$/, /^[^/]+\.md$/];
 
 // Documentation that a workspace test reads and asserts on. Changing one still needs those tests, but not the rest of the workspace jobs.
 // tests/unit/ci-docs-only.test.js fails when a workspace test starts reading a doc that is not listed here.
